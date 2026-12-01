@@ -29,11 +29,10 @@ Three tables: `students` (1) -> `courses` (many) -> `assignments` (many), with f
 5. Visit `http://<vm-ip>/task-tracker/`, register an account, add a course, then add assignments.
 
 ## Security Practices
-Prepared statements (PDO) for all queries, `htmlspecialchars` on all output, CSRF tokens on every form, server-side validation, password hashing, session ID regeneration at login, ownership checks on every edit/delete, and a least-privilege database user.
+Prepared statements (PDO) for all queries, `htmlspecialchars` on all output, CSRF tokens on every form, server-side validation, password hashing, session ID regeneration at login, ownership checks on every edit/delete, and a least privilege database user.
 
 ## AI Use
-We used Claude to help generate the initial application code, schema, and README structure. We reviewed the code, tested every feature on our Debian VM, and fixed any issues we found. (Edit this to describe what you personally changed or debugged.)
-
+I used Claude to help generate the initial application code, schema, and README structure. I reviewed the code, tested every feature on  Debian VM, and fixed any issues we found later on.
 ---
 ## Project Check-In 1 — (date)
 - **Completed work:**
@@ -47,7 +46,7 @@ We used Claude to help generate the initial application code, schema, and README
 ## Project Check-In 2 — (date)
 - **Completed work:**
 - **Screenshots:** application pages and database records
-- **Working CRUD workflow:** (describe + screenshot)
+- **Working CRUD workflow:** 
 - **Validation and security notes:**
 - **Remaining tasks:**
 - **Known issues:**
