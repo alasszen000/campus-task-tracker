@@ -1,0 +1,19 @@
+body{font-family:system-ui,sans-serif;margin:0;background:#f4f6f8;color:#222}
+header{background:#1f3a5f;color:#fff;padding:12px 24px}
+header h1{margin:0 0 6px;font-size:1.3rem}
+nav a{color:#fff;margin-right:16px}
+main{max-width:900px;margin:24px auto;padding:0 16px}
+form label{display:block;margin:10px 0}
+input,select,textarea{display:block;width:100%;max-width:420px;padding:8px;box-sizing:border-box}
+form.inline,form.inline input{display:inline-block;width:auto}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left}
+td form{display:inline}
+button,.btn{background:#1f3a5f;color:#fff;border:0;padding:8px 14px;border-radius:4px;cursor:pointer;text-decoration:none}
+button.link{background:none;color:#b00020;padding:0}
+.error{background:#fde8e8;color:#9b1c1c;padding:8px 12px;border-radius:4px}
+.warn{background:#fff4d6;color:#7a5200;padding:8px 12px;border-radius:4px}
+.ok{background:#e3f6e8;color:#14532d;padding:8px 12px;border-radius:4px}
+tr.done{opacity:.5;text-decoration:line-through}
+tr.late{background:#fde8e8}
+tr.soon{background:#fff4d6}
