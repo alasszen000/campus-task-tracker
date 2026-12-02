@@ -14,7 +14,7 @@ Campus Task Tracker helps college students keep up with their course load withou
 - Each student sees only their own data
 
 ## Technology Stack
-Debian Linux (VirtualBox VM), Apache, PHP 8 (PDO), MariaDB, phpMyAdmin, HTML/CSS, Git/GitHub
+Debian Linux (VirtualBox VM), Apache, PHP 8 (PDO), MariaDB, phpMyAdmin, HTML/CSS, Git/GitHub, Powershell
 
 ## Database
 Three tables: `students` (1) -> `courses` (many) -> `assignments` (many), with foreign keys and `ON DELETE CASCADE`. See `schema.sql` for the CREATE TABLE statements.
@@ -32,21 +32,91 @@ Three tables: `students` (1) -> `courses` (many) -> `assignments` (many), with f
 Prepared statements (PDO) for all queries, `htmlspecialchars` on all output, CSRF tokens on every form, server-side validation, password hashing, session ID regeneration at login, ownership checks on every edit/delete, and a least privilege database user.
 
 ## AI Use
-I used Claude to help generate the initial application code, schema, and README structure. I reviewed the code, tested every feature on  Debian VM, and fixed any issues we found later on.
+I used Claude to help generate the initial application code, schema, and README structure. I reviewed the code, tested every feature on  Debian VM, and fixed any issues we found later on. Debian was giving me some trouble so i was able to find a way to link powershell to it so I could effectively code. 
 ---
-## Project Check-In 1 — (date)
-- **Completed work:**
-- **Current features:**
-- **Database changes:** (paste schema or link to schema.sql)
-- **Screenshots/evidence:** phpMyAdmin tables, PHP connected to MariaDB, working pages
-- **Incomplete / known issues:**
-- **Blockers / help needed:**
-- **Next steps:**
+## Project Check-In 1 — December 1, 2026
 
-## Project Check-In 2 — (date)
+### Updated Project Description
+Campus Task Tracker is a database-driven web app that helps college students keep up with their course load without a paper planner or constantly checking Canvas. Students organize assignments by course, mark them complete, and see alerts when work is due soon or overdue. The next phase focuses on making the interface more modern and appealing to students.
+
+### Completed Work
+- Debian VM running Apache, PHP 8.4, MariaDB, and phpMyAdmin
+- Website fully running and deployed on the VM
+- Database designed and created (`students`, `courses`, `assignments`)
+- PHP connected to MariaDB using PDO
+- Registration, login, and logout
+- Course management (add, edit, delete)
+- Assignment management (add, edit, delete, mark complete) with a date/time picker for due dates
+- Dashboard alerts for assignments due within 48 hours and overdue assignments
+
+### Current Feature List
+1. Account registration and login with hashed passwords
+2. Add, rename, and delete courses
+3. Add, view, edit, and delete assignments for each course
+4. Date/time picker (calendar drop-down) for due dates
+5. Mark assignments complete or incomplete
+6. Color-coded dashboard rows: red for overdue, yellow for due within 48 hours, struck-through for completed
+
+### Database Changes
+No schema changes since the initial design. Three related tables: `students` (1) → `courses` (many) → `assignments` (many), linked by foreign keys with `ON DELETE CASCADE`. See [schema.sql](schema.sql).
+
+### Evidence
+**LAMP stack running**
+
+![Apache](screenshots/01-apache.png)
+![PHP version](screenshots/02-php-version.png)
+![MariaDB status](screenshots/03-mariadb-status.png)
+![phpMyAdmin](screenshots/04-phpmyadmin.png)
+![Apache status](screenshots/05-apache-status.png)
+
+**Database tables**
+
+![Tables](screenshots/06-phpmyadmin-tables.png)
+![Structure](screenshots/07-phpmyadmin-structure.png)
+
+**PHP and MariaDB connected** (rows created through the app appear in the database)
+
+![Assignments rows](screenshots/08-phpmyadmin-browse-assignments.png)
+
+**Working pages**
+
+![Login](screenshots/09-login.png)
+![Register](screenshots/10-register.png)
+![Dashboard](screenshots/11-dashboard.png)
+![Courses](screenshots/12-courses.png)
+![Add assignment](screenshots/13-add-assignment.png)
+
+### What Is Complete / Incomplete
+- **Complete:** all core features and CRUD workflows listed above are working.
+- **Incomplete:** the visual design. The current interface is clean and functional but basic. Canvas has a more polished, modern look, and the goal is to make this app feel just as appealing to students
+
+### Planned Design Improvements (Aesthetics)
+- A modern color palette and consistent typography
+- Card style assignment layout instead of a plain table
+- Color coded course tags so each class is easy to spot at a glance
+- Progress summary on the dashboard (for example, "3 of 7 assignments complete")
+- Cleaner buttons and icons, with hover effects
+- Better spacing and a mobile-friendly responsive layout
+- Optional dark mode
+
+### Known Issues
+- The interface looks plain compared to Canvas and needs a visual redesign.
+- phpMyAdmin shows harmless Twig deprecation warnings (a phpMyAdmin/PHP 8.4 version mismatch, not part of this app).
+
+### Blockers / Help Needed
+None right now. Interface design feedback is welcome.
+
+### Next Steps
+1. Redesign the  layout (the aesthetics plan above)
+2. Test all features again after the redesign
+3. Document validation and security practices for Check In 2
+4. Prepare the final presentation
+
+---
+## Project Check-In 2 — 12/01/26
 - **Completed work:**
 - **Screenshots:** application pages and database records
-- **Working CRUD workflow:** 
+- **Working CRUD workflow:**
 - **Validation and security notes:**
 - **Remaining tasks:**
 - **Known issues:**
