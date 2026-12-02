@@ -30,7 +30,7 @@ function top($title) {
          '<link rel="stylesheet" href="style.css"></head><body><header><h1>Campus Task Tracker</h1>';
     if (!empty($_SESSION['sid'])) {
         echo '<nav><a href="dashboard.php">Dashboard</a><a href="courses.php">Courses</a>',
-             '<a href="assignment.php">Add Assignment</a><a href="logout.php">Logout (',
+             '<a href="assignment.php">Add Assignment</a><a href="profile.php">Profile</a><a href="logout.php">Logout (',
              e($_SESSION['user']), ')</a></nav>';
     }
     echo '</header><main>';
