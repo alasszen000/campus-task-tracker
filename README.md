@@ -113,10 +113,66 @@ Making this possible to have on phone..?  Interface design feedback is welcome.
 4. Prepare the final presentation
 
 ---
-## Project Check-In 2 — 12/01/26
-- **Completed work: I added a way for students to update their passwords and profile information. The top of the tool bar is now black and the characters are centered. Also the website looks a lot more user friendly and vibrant. **
-- **Screenshots: screenshots have been added to the screenshot folder ** 
-- **Working CRUD workflow:**
-- **Validation and security notes:**
-- **Remaining tasks: I think I will still work on some more aesthetic changes. I do like the progress toolbar as its a good way to visually see how you've been doing so far. A good accountabilty checker if you will. Also dark mode! I hate having apps in light mode it is very blinding so I believe dark mode would be best suited.**
-- **Known issues: I want to make this so you can access the database on your phone. I think this is what I will primarily work on throughout the week as a lot of students dont want to carry a laptop with them at all times.**
+## Project Check-In 2 — December 1, 2026
+
+### Completed Work
+- Added a student **profile page**: students can update their username and email and change their password (the current password is required).
+- Redesigned the interface. The header is now a centered purple gradient with pill style navigation, and assignments are shown as cards instead of a table. Each course gets its own color tag, with overdue, due soon and done badges.
+- Added a **progress bar** on the dashboard ("X of Y complete"). It works as a quick accountability check on how you're doing so far.
+- All core features and full CRUD on courses and assignments are working.
+
+### Updated Screenshots
+![Dashboard](screenshots/11-dashboard.png)
+![Courses](screenshots/12-courses.png)
+![Add assignment](screenshots/13-add-assignment.png)
+
+### Working CRUD Workflow (Assignments)
+**Create:** the student fills out the Add Assignment form and the new card appears on the dashboard.
+
+![Create form](screenshots/14-create-assignment-form.png)
+![After create](screenshots/15-dashboard-after-create.png)
+
+**Read:** the dashboard lists every assignment with its course, due date and status.
+
+**Update:** the student edits an assignment. The dashboard shows the new description and due date.
+
+![Edit form](screenshots/16-edit-assignment-form.png)
+![After edit](screenshots/17-dashboard-after-edit.png)
+
+**Delete:** the student confirms in a popup and the assignment is removed.
+
+![Delete confirmation](screenshots/18-delete-confirmation.png)
+![After delete](screenshots/19-dashboard-after-delete.png)
+
+Courses support the same four operations on the Courses page. Students can also update their own account on the Profile page.
+
+![Profile page](screenshots/24-profile-page.png)
+![Profile updated](screenshots/25-profile-updated.png)
+
+### Database Records
+![Assignments](screenshots/22-phpmyadmin-final-records.png)
+![Students, with hashed password](screenshots/23-phpmyadmin-students-hashed.png)
+
+### Validation and Security Notes
+- **Validation:** required fields are checked in the browser and again on the server. Usernames must be 3-30 letters, numbers or underscores, emails must be valid, and passwords must be at least 8 characters.
+
+  ![Empty title](screenshots/20-validation-empty-title.png)
+  ![Short password](screenshots/21-validation-short-password.png)
+- **SQL injection:** all queries use PDO prepared statements.
+- **XSS:** user text is escaped with `htmlspecialchars` before display.
+- **CSRF:** every form includes a session token that is checked on submit.
+- **Passwords:** hashed with `password_hash` (the `password_hash` column above shows the scrambled value, not the real password).
+- **Sessions and access control:** the session ID is regenerated at login, and every edit or delete checks that the data belongs to the logged-in student.
+
+### Remaining Tasks Before the Final Presentation
+1. **Dark mode.** Light mode can be very blinding, so a dark theme would suit students studying at night.
+2. More aesthetic polish.
+3. Make the app easier to use on a phone (see Known Issues).
+4. Re-test every feature and prepare the final presentation.
+
+### Known Issues / Limitations
+- The layout is responsive, but the app currently runs on a VirtualBox VM at `localhost`, so it can't be opened from a phone. The next step is to explore hosting it so it's reachable from any device, since many students don't carry a laptop around.
+- Alerts only appear on the dashboard (no email or push notifications).
+- No password reset by email.
+- The VM serves plain HTTP, and the database password is stored in `db.php` (a production app would use environment variables).
+- phpMyAdmin shows harmless Twig deprecation warnings (unrelated to this app).
