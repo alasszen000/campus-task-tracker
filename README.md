@@ -154,25 +154,24 @@ Courses support the same four operations on the Courses page. Students can also 
 ![Students, with hashed password](screenshots/23-phpmyadmin-students-hashed.png)
 
 ### Validation and Security Notes
-- **Validation:** required fields are checked in the browser and again on the server. Usernames must be 3-30 letters, numbers or underscores, emails must be valid, and passwords must be at least 8 characters.
+- **Validation:** required fields are checked in the browser and again on the server. Usernames must be 330 letters, numbers or underscores, emails must be valid, and passwords must be at least 8 characters or it will not let you create an account.
 
   ![Empty title](screenshots/20-validation-empty-title.png)
   ![Short password](screenshots/21-validation-short-password.png)
 - **SQL injection:** all queries use PDO prepared statements.
 - **XSS:** user text is escaped with `htmlspecialchars` before display.
 - **CSRF:** every form includes a session token that is checked on submit.
-- **Passwords:** hashed with `password_hash` (the `password_hash` column above shows the scrambled value, not the real password).
-- **Sessions and access control:** the session ID is regenerated at login, and every edit or delete checks that the data belongs to the logged-in student.
+- **Passwords:** hashed with `password_hash` (the `password_hash` column above shows the scrambled value not the real password).
+- **Sessions and access control:** the session ID is regenerated at login and every edit or delete checks that the data belongs to the logged in student.
 
 ### Remaining Tasks Before the Final Presentation
 1. **Dark mode.** Light mode can be very blinding, so a dark theme would suit students studying at night.
-2. More aesthetic polish.
-3. Make the app easier to use on a phone (see Known Issues).
-4. Re-test every feature and prepare the final presentation.
+2. More aesthetic issues to fix.
+3. Make the app easier to use on a phone (see Known Issues for more).
+4. Retest every feature and prepare for the final presentation.
 
 ### Known Issues / Limitations
-- The layout is responsive, but the app currently runs on a VirtualBox VM at `localhost`, so it can't be opened from a phone. The next step is to explore hosting it so it's reachable from any device, since many students don't carry a laptop around.
+- The layout is responsive, but the app currently runs on a VirtualBox VM at `localhost`, so it can't be opened from a phone. The next step is to explore hosting it so it's reachable from any device since many students like myself don't carry a laptop around.
 - Alerts only appear on the dashboard (no email or push notifications).
-- No password reset by email.
-- The VM serves plain HTTP, and the database password is stored in `db.php` (a production app would use environment variables).
-- phpMyAdmin shows harmless Twig deprecation warnings (unrelated to this app).
+- No password reset by email i should add that next time., 
+- phpMyAdmin shows Twig deprecation warnings (unrelated to this app) but they're not really harmful
