@@ -32,12 +32,12 @@ Three tables: `students` (1) -> `courses` (many) -> `assignments` (many), with f
 Prepared statements (PDO) for all queries, `htmlspecialchars` on all output, CSRF tokens on every form, server-side validation, password hashing, session ID regeneration at login, ownership checks on every edit/delete, and a least privilege database user.
 
 ## AI Use
-I used Claude to help generate the initial application code, schema, and README structure. I reviewed the code, tested every feature on  Debian VM, and fixed any issues we found later on. Debian was giving me some trouble so i was able to find a way to link powershell to it so I could effectively code. 
+I used Claude to help generate the initial application code, schema, and README structure. I reviewed the code, tested every feature on  Debian VM, and fixed any issues we found later on. Also with any issues I ran into - I either did research or uploaded error messages to Claude. Youtube was ab big help though when studying ahead of time on how to make this. Debian was giving me some trouble so i was able to find a way to link powershell to it so I could effectively code. 
 ---
 ## Project Check-In 1 — December 1, 2026
 
 ### Updated Project Description
-Campus Task Tracker is a database-driven web app that helps college students keep up with their course load without a paper planner or constantly checking Canvas. Students organize assignments by course, mark them complete, and see alerts when work is due soon or overdue. The next phase focuses on making the interface more modern and appealing to students.
+Campus Task Tracker is a database driven web app that helps college students keep up with their course load without a paper planner or constantly checking Canvas. Students organize assignments by course, mark them complete, and see alerts when work is due soon or overdue. The next phase focuses on making the interface more modern and appealing to students.
 
 ### Completed Work
 - Debian VM running Apache, PHP 8.4, MariaDB, and phpMyAdmin
@@ -104,7 +104,7 @@ No schema changes since the initial design. Three related tables: `students` (1)
 - phpMyAdmin shows harmless Twig deprecation warnings (a phpMyAdmin/PHP 8.4 version mismatch, not part of this app).
 
 ### Blockers / Help Needed
-None right now. Interface design feedback is welcome.
+Making this possible to have on phone..?  Interface design feedback is welcome.
 
 ### Next Steps
 1. Redesign the  layout (the aesthetics plan above)
@@ -114,9 +114,9 @@ None right now. Interface design feedback is welcome.
 
 ---
 ## Project Check-In 2 — 12/01/26
-- **Completed work:**
-- **Screenshots:** application pages and database records
+- **Completed work: I added a way for students to update their passwords and profile information. The top of the tool bar is now black and the characters are centered. Also the website looks a lot more user friendly and vibrant. **
+- **Screenshots: screenshots have been added to the screenshot folder ** 
 - **Working CRUD workflow:**
 - **Validation and security notes:**
-- **Remaining tasks:**
-- **Known issues:**
+- **Remaining tasks: I think I will still work on some more aesthetic changes. I do like the progress toolbar as its a good way to visually see how you've been doing so far. A good accountabilty checker if you will. Also dark mode! I hate having apps in light mode it is very blinding so I believe dark mode would be best suited.**
+- **Known issues: I want to make this so you can access the database on your phone. I think this is what I will primarily work on throughout the week as a lot of students dont want to carry a laptop with them at all times.**
