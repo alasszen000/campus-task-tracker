@@ -12,12 +12,15 @@ Campus Task Tracker helps college students keep up with their course load withou
 - Mark assignments complete / incomplete
 - Dashboard alerts for assignments due within 48 hours and overdue assignments
 - Each student sees only their own data
+- Profile page: edit username and email, change password (current password required)
+- Card style dashboard with course color tags, status badges and a progress bar
+- Dark mode toggle that remembers the student's choice
 
 ## Technology Stack
 Debian Linux (VirtualBox VM), Apache, PHP 8 (PDO), MariaDB, phpMyAdmin, HTML/CSS, Git/GitHub, Powershell
 
 ## Database
-Three tables: `students` (1) -> `courses` (many) -> `assignments` (many), with foreign keys and `ON DELETE CASCADE`. See `schema.sql` for the CREATE TABLE statements.
+Three tables: `students` (1) -> `courses` (many) -> `assignments` (many), with foreign keys and `ON DELETE CASCADE`. See `schema.sql` for the CREATE TABLE statements. No seed data is required. Register an account, add a course, then add assignments. Optional sample data is included as comments at the bottom of `schema.sql`.
 
 ## Installation
 1. Install the LAMP stack (`sudo apt install apache2 php php-mysql mariadb-server phpmyadmin`).
@@ -165,10 +168,10 @@ Courses support the same four operations on the Courses page. Students can also 
 - **Sessions and access control:** the session ID is regenerated at login and every edit or delete checks that the data belongs to the logged in student.
 
 ### Remaining Tasks Before the Final Presentation
-1. **Dark mode.** Light mode can be very blinding, so a dark theme would suit students studying at night.
-2. More aesthetic issues to fix.
-3. Make the app easier to use on a phone (see Known Issues for more).
-4. Retest every feature and prepare for the final presentation.
+1. **Dark mode.** Light mode can be very blinding, so a dark theme would suit students studying at night. (done as of 12/08)
+2. More aesthetic issues to fix. (done as of 12/08)
+3. Make the app easier to use on a phone (see Known Issues for more). (not possible due to OracleVbox only able to be ran on computers. resolved as of 12/08)
+4. Retest every feature and prepare for the final presentation. (done as of 12/08)
 
 ### Known Issues / Limitations
 - The layout is responsive, but the app currently runs on a VirtualBox VM at `localhost`, so it can't be opened from a phone. The next step is to explore hosting it so it's reachable from any device since many students like myself don't carry a laptop around.
