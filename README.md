@@ -173,8 +173,5 @@ Courses support the same four operations on the Courses page. Students can also 
 3. Make the app easier to use on a phone (see Known Issues for more). (not possible due to OracleVbox only able to be ran on computers. resolved as of 12/08)
 4. Retest every feature and prepare for the final presentation. (done as of 12/08)
 
-### Known Issues / Limitations
-- The layout is responsive, but the app currently runs on a VirtualBox VM at `localhost`, so it can't be opened from a phone. The next step is to explore hosting it so it's reachable from any device since many students like myself don't carry a laptop around.
-- Alerts only appear on the dashboard (no email or push notifications).
-- No password reset by email i should add that next time., 
-- phpMyAdmin shows Twig deprecation warnings (unrelated to this app) but they're not really harmful
+### LINK TO VIDEO
+- Link to video : https://youtu.be/ijGmhkZlMzQ
